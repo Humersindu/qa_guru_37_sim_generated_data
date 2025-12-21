@@ -88,12 +88,6 @@ public class PracticeFormPage {
         return this;
     }
 
-    public PracticeFormPage setSubjects (String subjects) {
-        subjectsInput.setValue(subjects);
-
-        return this;
-    }
-
     public PracticeFormPage setAddress (String address) {
         currentAddress.setValue(address);
 
@@ -102,7 +96,6 @@ public class PracticeFormPage {
 
     public PracticeFormPage setDateOfBirth(String day, String month, String year) {
         calendarInput.click();
-
 
         calendar.setDate(day, month, year);
 
