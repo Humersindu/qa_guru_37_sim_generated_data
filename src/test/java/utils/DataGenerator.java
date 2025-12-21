@@ -3,7 +3,6 @@ package utils;
 import com.github.javafaker.Faker;
 
 import java.util.Locale;
-import java.util.Random;
 
 import static utils.Constant.*;
 
@@ -29,19 +28,15 @@ public class DataGenerator {
 
     public String setNumber () {
 
-        long min = 1_000_000_000L;
-        long max = 9_999_999_999L;
-        long phoneNumber = (faker.number().numberBetween(min, max));
-
-        return String.valueOf(phoneNumber);
+        return faker.phoneNumber().subscriberNumber(10);
     }
 
     public String setGender () {
-        return genders.get(faker.number().numberBetween(0,genders.size()-1));
+        return faker.options().option(GENDERS);
     }
 
     public String dayNumber () {
-        return  String.valueOf(faker.number().numberBetween(0,27));
+        return  String.valueOf(faker.number().numberBetween(1,27));
     }
 
     public String month () {
