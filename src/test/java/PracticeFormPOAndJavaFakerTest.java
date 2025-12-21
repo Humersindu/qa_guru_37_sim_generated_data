@@ -1,26 +1,13 @@
 import org.junit.jupiter.api.Test;
 import pages.PracticeFormPage;
-import utils.DataGenerator;
+import utils.TestData;
 
 import static utils.Constant.*;
 
 public class PracticeFormPOAndJavaFakerTest extends BaseTest{
 
     PracticeFormPage practiceFormPage = new PracticeFormPage();
-    DataGenerator dataGenerator = new DataGenerator();
-
-    String firstName = dataGenerator.setFirstName();
-    String lastname = dataGenerator.setLastName();
-    String email = dataGenerator.setUserEmail();
-    String address = dataGenerator.setAddress();
-    String number = dataGenerator.setNumber();
-    String fullName = String.format("%s %s", firstName, lastname);
-    String gender = dataGenerator.setGender();
-    String day = dataGenerator.dayNumber();
-    String month = dataGenerator.month();
-    String year = dataGenerator.year(1950, 2000);
-    int state = dataGenerator.stateNumber();
-    int city = dataGenerator.cityNumber();
+    TestData data = new TestData();
 
     /**
      * Тест проверки заполнения всех полей и отправки формы
@@ -30,28 +17,28 @@ public class PracticeFormPOAndJavaFakerTest extends BaseTest{
         practiceFormPage.openPage()
                 .deleteBanner()
                 //Заполнение форм
-                .setFirstName(firstName)
-                .setLastName(lastname)
-                .setUserEmail(email)
-                .setGender(gender)
-                .setUserNumber(number)
-                .setDateOfBirth(day, month, year)
+                .setFirstName(data.getFirstName())
+                .setLastName(data.getLastname())
+                .setUserEmail(data.getEmail())
+                .setGender(data.getGender())
+                .setUserNumber(data.getNumber())
+                .setDateOfBirth(data.getDay(), data.getMonth(), data.getYear())
                 .setSubjects(SUBJECTS)
                 .setHobbies()
                 .uploadFile(PICTURE_PATH)
-                .setAddress(address)
-                .setState(state)
-                .setCity(city)
+                .setAddress(data.getAddress())
+                .setState(data.getState())
+                .setCity(data.getCity())
 
                 .submitClick()
 
                 //Проверки
                 .successSubmitCheck(TABLE_RESULT_BANNER)
-                .checkResult(TABLE_RESULT_NAME, fullName)
-                .checkResult(TABLE_RESULT_EMAIL, email)
-                .checkResult(TABLE_RESULT_GENDER, gender)
-                .checkResult(TABLE_RESULT_MOBILE, number)
-                .checkResult(TABLE_RESULT_ADDRESS, address);
+                .checkResult(TABLE_RESULT_NAME, data.getFullName())
+                .checkResult(TABLE_RESULT_EMAIL, data.getEmail())
+                .checkResult(TABLE_RESULT_GENDER, data.getGender())
+                .checkResult(TABLE_RESULT_MOBILE, data.getNumber())
+                .checkResult(TABLE_RESULT_ADDRESS, data.getAddress());
 
         System.out.println("Позитивный тест на проверку отправки формы по всем полям пройден");
     }
@@ -64,19 +51,19 @@ public class PracticeFormPOAndJavaFakerTest extends BaseTest{
         practiceFormPage.openPage()
                 .deleteBanner()
                 //Заполнение форм
-                .setFirstName(firstName)
-                .setLastName(lastname)
-                .setGender(gender)
-                .setUserNumber(number)
-                .setDateOfBirth(day, month, year)
+                .setFirstName(data.getFirstName())
+                .setLastName(data.getLastname())
+                .setGender(data.getGender())
+                .setUserNumber(data.getNumber())
+                .setDateOfBirth(data.getDay(), data.getMonth(), data.getYear())
 
                 .submitClick()
 
                 //Проверки
                 .successSubmitCheck(TABLE_RESULT_BANNER)
-                .checkResult(TABLE_RESULT_NAME, fullName)
-                .checkResult(TABLE_RESULT_GENDER, gender)
-                .checkResult(TABLE_RESULT_MOBILE, number);
+                .checkResult(TABLE_RESULT_NAME, data.getFullName())
+                .checkResult(TABLE_RESULT_GENDER, data.getGender())
+                .checkResult(TABLE_RESULT_MOBILE, data.getNumber());
 
         System.out.println("Позитивный тест на проверку отправки формы по обязательным полям пройден");
     }
